@@ -129,7 +129,7 @@ legend { padding: 0 0 0.5rem; font-weight: 650; }
 
 .felt { position: relative; min-height: 24rem; margin: 1.6rem 0 0.5rem; --rx: 41%; --ry: 42%; }
 .felt::before { content: ''; position: absolute; inset: 8% 9% 10%; border: 3px solid var(--rail); border-radius: 50%; opacity: 0.55; }
-.middle { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); text-align: center; font-size: 0.95rem; }
+.middle { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); text-align: center; font-size: 0.82rem; }
 .pot { font-size: 1.25rem; font-weight: 650; white-space: nowrap; }
 
 .seat {
@@ -163,7 +163,7 @@ legend { padding: 0 0 0.5rem; font-weight: 650; }
 .decide { display: grid; gap: 0.7rem; }
 
 /* ---- the verdict */
-.play:has(.verdict) .felt { min-height: 19rem; }
+.play:has(.verdict) .felt { min-height: 20rem; margin-bottom: 1.2rem; }
 .verdict { display: grid; gap: 0.7rem; border-top: 6px solid var(--grade); }
 .certo { --grade: var(--gain); }
 .imprecisao { --grade: var(--chip); }

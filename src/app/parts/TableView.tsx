@@ -6,6 +6,13 @@ import type { Runout } from '../logic/runout.ts';
 import type { Action, Spot } from '../logic/types.ts';
 import { Cards } from './Cards.tsx';
 
+/** Clockwise from the player, who sits at the bottom with room for the big cards. */
+function seatAngle(place: number, n: number): number {
+  if (place === 0) return 90;
+  const gap = Math.max(360 / n, 58);
+  return 90 + gap + (n > 2 ? ((place - 1) * (360 - 2 * gap)) / (n - 2) : 0);
+}
+
 /** How far the money is, in one sentence. */
 function distance({ playersLeft, prizes }: TableInfo): string {
   const out = playersLeft - prizes.length;
@@ -33,7 +40,7 @@ export function TableView({ spot, action, runout, score, onExit }: Props) {
     if (allIns.includes(i) || runout?.villains.some((v) => v.seat === i)) return 'all-in';
     if (i === hero) return action === 'fold' ? 'fold' : heroIn ? (allIns.length > 0 ? 'call' : 'all-in') : 'sua vez';
     if (i < hero || heroIn) return 'fold';
-    return i === n - 1 ? 'blind de 1bb' : i === n - 2 ? 'blind de 0,5bb' : 'a falar';
+    return i === n - 1 ? 'blind 1bb' : i === n - 2 ? 'blind 0,5bb' : 'a falar';
   };
 
   return (
@@ -63,7 +70,7 @@ export function TableView({ spot, action, runout, score, onExit }: Props) {
           )}
         </div>
         {info.stacks.map((s, i) => {
-          const angle = ((90 + (((i - hero + n) % n) * 360) / n) * Math.PI) / 180;
+          const angle = (seatAngle((i - hero + n) % n, n) * Math.PI) / 180;
           const state = stateOf(i);
           const villain = runout?.villains.find((v) => v.seat === i);
           const style = { '--x': Math.cos(angle), '--y': Math.sin(angle) } as CSSProperties;

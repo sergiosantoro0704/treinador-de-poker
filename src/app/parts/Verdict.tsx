@@ -60,7 +60,7 @@ export function Verdict({ spot, action, runout, unsaved, onNext }: Props) {
       <p className="best">Melhor jogada: <strong>{best}</strong></p>
 
       <div className="rulers">
-        <p className="scale" aria-hidden="true"><span>{play} perde</span><span>fold</span><span>{play} ganha</span></p>
+        <p className="scale" aria-hidden="true"><span>perde</span><span>fold</span><span>ganha</span></p>
         <Ruler label="Em fichas" value={chips(evChips)} at={place(evChips, spot.spot.potChips)} play={play} />
         <Ruler label="Em prêmio" value={prize(evPrize)} at={place(evPrize, spot.spot.potPrize)} play={play} />
       </div>
