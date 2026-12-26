@@ -57,12 +57,22 @@ test('a win for one hand is a loss for the other', () => {
   }
 });
 
-test.each([['AA', 'KK'], ['QQ', 'AKo'], ['22', 'AKo'], ['JTs', 'A5o']])('%s x %s matches full enumeration', (x, y) => {
+test.each([['AA', 'KK'], ['QQ', 'AKo'], ['22', 'AKo'], ['JTs', 'A5o'], ['77', '22'], ['32s', '22'], ['76o', 'A2o']])('%s x %s matches full enumeration', (x, y) => {
   const i = classFromName(x) * 169 + classFromName(y);
   const exact = enumerate(x, y);
   expect(Math.abs(eq.pair[i * 3] / eq.pairW[i] - exact.win)).toBeLessThan(0.003);
   expect(Math.abs(eq.pair[i * 3 + 1] / eq.pairW[i] - exact.tie)).toBeLessThan(0.003);
 });
+
+test.each([['AA', 85.2], ['AKs', 67.04], ['JTs', 57.53], ['22', 50.33], ['72o', 34.58], ['32o', 32.3]])(
+  '%s against a random hand wins its well-known %d%%',
+  (name, known) => {
+    const a = classFromName(name) * 169;
+    let chance = 0;
+    for (let b = 0; b < 169; b++) chance += eq.pair[(a + b) * 3] + eq.pair[(a + b) * 3 + 1] / 2;
+    expect(Math.abs(100 * chance - known)).toBeLessThan(0.1);
+  },
+);
 
 test('there are 13 finishing orders for three players', () => {
   expect(OUTCOMES3.length).toBe(13);
@@ -78,7 +88,7 @@ test('triple weights of each hand add up to 1', () => {
   }
 });
 
-test.each([['AA', 'KK', 'QQ'], ['A9s', 'KQo', '77'], ['QQ', 'AA', 'KK']])('%s x %s x %s matches a simulation', (x, y, z) => {
+test.each([['AA', 'KK', 'QQ'], ['A9s', 'KQo', '77'], ['QQ', 'AA', 'KK'], ['22', '76s', 'A3o'], ['43o', '22', '66']])('%s x %s x %s matches a simulation', (x, y, z) => {
   const ids = [x, y, z].map(classFromName);
   const rnd = mulberry32(99);
   const count = new Array(13).fill(0);

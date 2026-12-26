@@ -147,6 +147,10 @@ parentPort!.on('message', (a: number | null) => {
     return;
   }
   state = (a + 1) * 0x9e3779b1 | 1; // each block has its own fixed seed
+  // used[] holds 32-bit numbers: without this the stamp would outgrow them after a few
+  // billion deals and cards would silently repeat.
+  used.fill(0);
+  stamp = 0;
   for (let b = a; b < N; b++) {
     solvePair(a, b);
     for (let c = b; c < N; c++) solveTriple(a, b, c);
