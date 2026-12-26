@@ -1,0 +1,41 @@
+{
+  "version": "549add2f0076",
+  "files": [
+    {
+      "moment": "inicio",
+      "path": "inicio.bin",
+      "tables": 33,
+      "bytes": 2379196
+    },
+    {
+      "moment": "meio",
+      "path": "meio.bin",
+      "tables": 47,
+      "bytes": 3427836
+    },
+    {
+      "moment": "perto",
+      "path": "perto.bin",
+      "tables": 49,
+      "bytes": 4556828
+    },
+    {
+      "moment": "bolha",
+      "path": "bolha.bin",
+      "tables": 48,
+      "bytes": 3898892
+    },
+    {
+      "moment": "itm",
+      "path": "itm.bin",
+      "tables": 50,
+      "bytes": 5476312
+    },
+    {
+      "moment": "final",
+      "path": "final.bin",
+      "tables": 60,
+      "bytes": 3205200
+    }
+  ]
+}
