@@ -42,7 +42,8 @@ export function explain(s: Spot, action: Action): string[] {
     );
   } else if (node.allIns.length === 1) {
     const [need, have] = pair(spot.needPrize, equity);
-    if (equity > spot.needPrize === ev > 0) {
+    const last = node.seat === s.table.info.stacks.length - 1;
+    if (last || equity > spot.needPrize === ev > 0) {
       out.push(
         ev > 0
           ? `Você precisa de ${need} de chance de ganhar e tem ${have} contra as mãos dele.`

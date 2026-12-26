@@ -44,3 +44,12 @@ test('a close decision is described as close', () => {
   const text = explain(fakeSpot({ evPrize: 0.001, evChips: 0.02 }), 'fold').join(' ');
   expect(text).toMatch(/quase/i);
 });
+
+test('the last player to act is never told that others still have to', () => {
+  // A tie is worth a little less than half a win in prize, so a call can lose by a hair with enough equity.
+  const s = fakeSpot({ stacks: [8, 14], seat: 1, allIns: [0], evPrize: -0.001, evChips: 0.02, equity: 0.4312, spot: { needChips: 0.43, needPrize: 0.431 } });
+  const text = explain(s, 'fold').join(' ');
+  expect(text).not.toMatch(/falta gente/i);
+  expect(text).toContain('43,1%');
+  expect(text).toMatch(/quase/i);
+});
