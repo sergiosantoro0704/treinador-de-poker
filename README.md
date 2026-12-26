@@ -10,7 +10,7 @@ Treino de all-in ou fold para torneio de poker, com ICM. Mostra quanto cada joga
 |---|---|
 | `npm install` | instala as dependências |
 | `npm run equity` | gera as tabelas de chance de ganhar em `data/` (uns 6 minutos, só uma vez) |
-| `npm run pack` | resolve as 300 mesas e grava `public/packs/` |
+| `npm run pack` | resolve as 300 mesas e grava `public/packs/` (uns 12 minutos) |
 | `npm run dev` | app em modo de desenvolvimento |
 | `npm run build` e `npm run preview` | versão final, instalável e sem internet |
 | `npm test` e `npm run types` | testes e checagem de tipos |
