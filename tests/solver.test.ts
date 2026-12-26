@@ -30,14 +30,15 @@ describe.each([5, 8, 12, 16])('heads-up with %ibb, against the published tables'
   beforeAll(() => {
     sol = solveTable(table({ stacks: [stack, stack], ante: 0 }), eq);
   });
-  const wrong = (limits: Record<string, number>, strategy: Float64Array) =>
+  // A hand worth within 0.02bb of a fold is played both ways at equilibrium: either side is right.
+  const wrong = (limits: Record<string, number>, node: number) =>
     Object.entries(limits)
-      .filter(([, limit]) => Math.abs(limit - stack) > 0.08 * stack)
-      .filter(([hand, limit]) => strategy[classFromName(hand)] > 0.5 !== stack < limit)
-      .map(([hand, limit]) => `${hand} (${limit}): ${strategy[classFromName(hand)].toFixed(2)}`);
+      .map(([hand, limit]) => ({ hand, limit, ev: sol.nodes[node].evChips[classFromName(hand)] }))
+      .filter(({ limit, ev }) => Math.abs(limit - stack) > 0.08 * stack && Math.abs(ev) >= 0.02)
+      .filter(({ limit, ev }) => ev > 0 !== stack < limit);
 
-  test('small blind pushes the right hands', () => expect(wrong(SB_PUSHES_UP_TO, sol.strategy[0])).toEqual([]));
-  test('big blind calls the right hands', () => expect(wrong(BB_CALLS_UP_TO, sol.strategy[1])).toEqual([]));
+  test('small blind pushes the right hands', () => expect(wrong(SB_PUSHES_UP_TO, 0)).toEqual([]));
+  test('big blind calls the right hands', () => expect(wrong(BB_CALLS_UP_TO, 1)).toEqual([]));
   test('aces and deuces are always pushed', () => {
     expect(sol.strategy[0][classFromName('AA')]).toBeGreaterThan(0.99);
     expect(sol.strategy[0][classFromName('22')]).toBeGreaterThan(0.99);
