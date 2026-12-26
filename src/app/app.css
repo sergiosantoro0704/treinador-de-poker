@@ -214,10 +214,10 @@ legend { padding: 0 0 0.5rem; font-weight: 650; }
 /* ---- computer: table on the left, answer on the right */
 @media (min-width: 60rem) {
   .play { grid-template: 1fr / minmax(0, 1fr) 27rem; max-width: 80rem; }
-  .table-area { padding: 2rem; }
-  .felt, .play:has(.verdict) .felt { min-height: 34rem; --rx: 43%; }
+  /* The table stays in view while a long answer scrolls. */
+  .table-area { position: sticky; top: 0; height: 100dvh; min-height: 38rem; padding: 2rem; }
+  .felt, .play:has(.verdict) .felt { min-height: 0; --rx: 43%; }
   .seat { font-size: 1rem; }
-  .hero .cards { font-size: 2.2rem; }
   .seat .cards { font-size: 1rem; }
   .hero .cards { font-size: 2.2rem; }
   .middle { font-size: 1.4rem; }
