@@ -153,3 +153,13 @@ test('when the scenarios cannot be loaded, it says so and offers another try', a
   fireEvent.click(await button(/tentar de novo/i));
   expect(await button(/^jogar/i)).toBeTruthy();
 });
+
+test('tells the player once the app can be used without internet', async () => {
+  await enter();
+  await button(/^jogar/i);
+  expect(text()).not.toMatch(/sem internet/i);
+  cleanup();
+  vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { serviceWorker: { ready: Promise.resolve({}) } }));
+  await enter();
+  expect(await screen.findByText(/pronto para usar sem internet/i)).toBeTruthy();
+});

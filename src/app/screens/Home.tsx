@@ -3,6 +3,7 @@ import type { PackTable } from '../../shared/pack.ts';
 import { MOMENTS, seatNames, type Moment } from '../../shared/table.ts';
 import type { Filter } from '../logic/draw.ts';
 import { percent } from '../logic/format.ts';
+import { useOfflineReady } from '../logic/offline.ts';
 import { MOMENT_NAMES, STACK_RANGES, loadProgress, mistakes, summarize } from '../logic/progress.ts';
 import { Card } from '../parts/Cards.tsx';
 
@@ -31,6 +32,7 @@ function Choices({ title, options, chosen, onToggle }: { title: string; options:
 }
 
 export function Home({ tables, onPlay, onMistakes, onProgress, onAbout }: Props) {
+  const offline = useOfflineReady();
   const [choosing, setChoosing] = useState(false);
   const [moments, setMoments] = useState<string[]>([]);
   const [positions, setPositions] = useState<string[]>([]);
@@ -85,6 +87,7 @@ export function Home({ tables, onPlay, onMistakes, onProgress, onAbout }: Props)
         </button>
         <button className="link" onClick={onAbout}>Como calculamos</button>
       </nav>
+      {offline && <p className="hint">Pronto para usar sem internet.</p>}
     </main>
   );
 }
