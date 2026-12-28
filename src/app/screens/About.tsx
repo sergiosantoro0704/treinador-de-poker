@@ -35,6 +35,17 @@ export function About({ onExit }: { onExit: () => void }) {
         <li>Os torneios são modelos: cerca de 15% dos inscritos recebem, e as outras mesas têm stacks sorteados em torno da média.</li>
         <li>O ICM não considera habilidade, posição nas próximas mãos nem a subida dos blinds.</li>
       </ul>
+      <h2>Flop, turn e river</h2>
+      <p>
+        Estas mãos foram resolvidas com o postflop-solver, um programa livre (licença AGPL-3.0), até sobrar no máximo
+        cerca de 0,3% do pote para um lado ganhar mudando de estratégia.
+      </p>
+      <ul>
+        <li>Os valores são em fichas, sem ICM.</li>
+        <li>As mãos com que cada um chega ao flop são um modelo escrito à mão, não resultado de solver. Com outras mãos, as respostas mudam.</li>
+        <li>Só existem os tamanhos de aposta que aparecem nos botões.</li>
+        <li>Certo: até 1% do pote, ou uma jogada que o solver faz em pelo menos 15% das vezes. Imprecisão: até 3%. Erro: até 8%.</li>
+      </ul>
       <button className="primary" onClick={onExit}>Voltar</button>
     </main>
   );

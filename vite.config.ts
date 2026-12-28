@@ -16,8 +16,8 @@ export default defineConfig({
         description: 'Treino de all-in ou fold para torneio, com ICM.',
         lang: 'pt-BR',
         display: 'standalone',
-        background_color: '#1c3a66',
-        theme_color: '#1c3a66',
+        background_color: '#0d1b33',
+        theme_color: '#0d1b33',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

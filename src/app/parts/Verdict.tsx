@@ -36,11 +36,13 @@ interface Props {
   spot: Spot;
   action: Action;
   runout: Runout | null;
+  /** The board is out: the winner can be told. */
+  over: boolean;
   unsaved: boolean;
   onNext: () => void;
 }
 
-export function Verdict({ spot, action, runout, unsaved, onNext }: Props) {
+export function Verdict({ spot, action, runout, over, unsaved, onNext }: Props) {
   const [range, setRange] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => next.current?.focus({ preventScroll: true }), []);
@@ -67,7 +69,7 @@ export function Verdict({ spot, action, runout, unsaved, onNext }: Props) {
       {v.disagree && <p className="notice">Fichas e prêmio discordam aqui. Em torneio, siga o prêmio.</p>}
 
       <div className="why">{explain(spot, action).map((line) => <p key={line}>{line}</p>)}</div>
-      {runout && <p className="hint">{result(spot, runout)} Isso não muda a nota.</p>}
+      {runout && <p className="hint" role="status">{over ? `${result(spot, runout)} Isso não muda a nota.` : 'A mão está correndo. O resultado não muda a nota.'}</p>}
       {unsaved && <p className="notice">O aparelho não deixou salvar esta resposta. Libere espaço para o progresso continuar.</p>}
 
       <div className="actions">

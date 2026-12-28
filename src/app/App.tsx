@@ -4,15 +4,18 @@ import { drawSpot, type Filter } from './logic/draw.ts';
 import { loadTables } from './logic/packs.ts';
 import { loadProgress, mistakes } from './logic/progress.ts';
 import type { Spot } from './logic/types.ts';
+import { ChipStack } from './parts/Chips.tsx';
 import { About } from './screens/About.tsx';
 import { Gate } from './screens/Gate.tsx';
 import { Home } from './screens/Home.tsx';
 import { Play } from './screens/Play.tsx';
 import { Progress } from './screens/Progress.tsx';
+import { Streets } from './screens/Streets.tsx';
 
 type Screen =
   | { name: 'home' }
   | { name: 'play'; next: () => Spot | null; whenEmpty: string }
+  | { name: 'streets' }
   | { name: 'progress' }
   | { name: 'about' };
 
@@ -77,6 +80,7 @@ export function App() {
   if (!tables) {
     return (
       <main className="page center">
+        <div className="loading" aria-hidden="true"><ChipStack cols={[Array(1 + Math.round(loaded * 11)).fill(1)]} /></div>
         <h1>Carregando os cenários</h1>
         <progress value={loaded} max={1} aria-label="Carregando" />
       </main>
@@ -88,6 +92,7 @@ export function App() {
         <Home
           tables={tables}
           onPlay={start.random}
+          onStreets={() => open({ name: 'streets' })}
           onMistakes={start.mistakes}
           onProgress={() => open({ name: 'progress' })}
           onAbout={() => open({ name: 'about' })}
@@ -95,6 +100,8 @@ export function App() {
       );
     case 'play':
       return <Play next={screen.next} whenEmpty={screen.whenEmpty} onExit={home} />;
+    case 'streets':
+      return <Streets onExit={home} />;
     case 'progress':
       return <Progress tables={tables} onExit={home} />;
     case 'about':

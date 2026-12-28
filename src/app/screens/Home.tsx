@@ -6,14 +6,18 @@ import { percent } from '../logic/format.ts';
 import { useOfflineReady } from '../logic/offline.ts';
 import { MOMENT_NAMES, STACK_RANGES, loadProgress, mistakes, summarize } from '../logic/progress.ts';
 import { Card } from '../parts/Cards.tsx';
+import { ChipStack } from '../parts/Chips.tsx';
 
 interface Props {
   tables: PackTable[];
   onPlay: (f: Filter) => void;
+  onStreets: () => void;
   onMistakes: () => void;
   onProgress: () => void;
   onAbout: () => void;
 }
+
+const SCENE = [Array(9).fill(25), Array(12).fill(5), Array(6).fill(1)];
 
 function Choices({ title, options, chosen, onToggle }: { title: string; options: string[]; chosen: string[]; onToggle: (x: string) => void }) {
   return (
@@ -31,7 +35,7 @@ function Choices({ title, options, chosen, onToggle }: { title: string; options:
   );
 }
 
-export function Home({ tables, onPlay, onMistakes, onProgress, onAbout }: Props) {
+export function Home({ tables, onPlay, onStreets, onMistakes, onProgress, onAbout }: Props) {
   const offline = useOfflineReady();
   const [choosing, setChoosing] = useState(false);
   const [moments, setMoments] = useState<string[]>([]);
@@ -51,15 +55,20 @@ export function Home({ tables, onPlay, onMistakes, onProgress, onAbout }: Props)
 
   return (
     <main className="page home">
-      <div className="fan" aria-hidden="true">
-        <Card card={51} />
-        <Card card={13} />
+      <div className="scene" aria-hidden="true">
+        <div className="cloth" />
+        <ChipStack cols={SCENE} />
+        <div className="fan">
+          <Card card={51} />
+          <Card card={46} />
+        </div>
       </div>
-      <h1>All-in ou fold?</h1>
-      <p>Você vê a mesa e decide. O treinador mostra quanto cada jogada rende, em fichas e em prêmio.</p>
+      <h1>Qual é a sua jogada?</h1>
+      <p>Você vê a mesa e decide. O treinador mostra quanto cada opção rende e explica os números.</p>
 
-      <button className="primary" onClick={() => onPlay({})}>Jogar</button>
-      <button className="secondary" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Escolher situação</button>
+      <button className="primary" onClick={onStreets}>Flop, turn e river<small>Decida em cada street, contra um adversário</small></button>
+      <button className="primary" onClick={() => onPlay({})}>Jogar all-in ou fold<small>Stacks curtos, com ICM</small></button>
+      <button className="secondary" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Escolher situação de all-in</button>
       {choosing && (
         <section className="panel" aria-label="Escolher situação">
           <Choices title="Momento do torneio" options={MOMENTS.map((m) => MOMENT_NAMES[m])} chosen={moments} onToggle={toggle(setMoments)} />
@@ -79,7 +88,7 @@ export function Home({ tables, onPlay, onMistakes, onProgress, onAbout }: Props)
           <button className="primary" onClick={() => onPlay(filter())}>Treinar essa situação</button>
         </section>
       )}
-      <button className="secondary" onClick={onMistakes}>Meus erros{open > 0 && ` (${open})`}</button>
+      <button className="secondary" onClick={onMistakes}>Meus erros de all-in ou fold{open > 0 && ` (${open})`}</button>
 
       <nav>
         <button className="link" onClick={onProgress}>

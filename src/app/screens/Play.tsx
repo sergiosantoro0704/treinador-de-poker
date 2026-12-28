@@ -3,6 +3,7 @@ import { effectiveStack } from '../../shared/tree.ts';
 import { gradeAction } from '../logic/grade.ts';
 import { addAnswer } from '../logic/progress.ts';
 import { runout, type Runout } from '../logic/runout.ts';
+import { useStreets } from '../logic/streets.ts';
 import type { Action, Spot } from '../logic/types.ts';
 import { TableView } from '../parts/TableView.tsx';
 import { Verdict } from '../parts/Verdict.tsx';
@@ -15,6 +16,7 @@ export function Play({ next, whenEmpty, onExit }: { next: () => Spot | null; whe
   const [shown, setShown] = useState<Runout | null>(null);
   const [unsaved, setUnsaved] = useState(false);
   const [score, setScore] = useState({ hands: 0, right: 0 });
+  const street = useStreets(shown);
   const answered = useRef(false); // set at once: a second tap may come before the screen changes
 
   if (!spot) {
@@ -48,9 +50,9 @@ export function Play({ next, whenEmpty, onExit }: { next: () => Spot | null; whe
   const size = effectiveStack(stacks, node.seat, node.allIns);
   return (
     <main className="play">
-      <TableView spot={spot} action={action} runout={shown} score={score} onExit={onExit} />
+      <TableView spot={spot} action={action} runout={shown} street={street} score={score} onExit={onExit} />
       {action ? (
-        <Verdict spot={spot} action={action} runout={shown} unsaved={unsaved} onNext={deal} />
+        <Verdict spot={spot} action={action} runout={shown} over={street === 6} unsaved={unsaved} onNext={deal} />
       ) : (
         <section className="decide" aria-label="Sua decisão">
           {size > APPROXIMATE_ABOVE && (

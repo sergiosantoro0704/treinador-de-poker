@@ -1,0 +1,12 @@
+[package]
+name = "street"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later" # because of the engine
+
+[dependencies]
+postflop-solver = { path = "engine", default-features = false, features = ["rayon"] }
+
+[profile.release]
+debug = false
+lto = "thin"

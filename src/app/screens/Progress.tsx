@@ -1,5 +1,6 @@
 import { useMemo, useState, type ChangeEvent } from 'react';
 import type { PackTable } from '../../shared/pack.ts';
+import { loadStreetAnswers } from '../logic/coach.ts';
 import { percent } from '../logic/format.ts';
 import { ImportError, exportProgress, importProgress, loadProgress, summarize, type Group } from '../logic/progress.ts';
 
@@ -17,6 +18,31 @@ function Groups({ title, groups }: { title: string; groups: Group[] }) {
         {groups.map((g) => (
           <tr key={g.label}><th scope="row">{g.label}</th><td>{g.hands}</td><td>{percent(g.right)}</td><td>{cost(g.averageCost)}</td></tr>
         ))}
+      </tbody>
+    </table>
+  );
+}
+
+function ByStreet() {
+  const answers = useMemo(loadStreetAnswers, []);
+  if (answers.length === 0) return null;
+  return (
+    <table className="groups">
+      <caption>Flop, turn e river</caption>
+      <thead><tr><th scope="col">Street</th><th scope="col">Decisões</th><th scope="col">Certas</th><th scope="col">Custo médio</th></tr></thead>
+      <tbody>
+        {([[3, 'Flop'], [4, 'Turn'], [5, 'River']] as const).map(([street, name]) => {
+          const mine = answers.filter((a) => a.street === street);
+          if (mine.length === 0) return null;
+          const mean = mine.reduce((n, a) => n + a.cost, 0) / mine.length / 100;
+          return (
+            <tr key={street}>
+              <th scope="row">{name}</th><td>{mine.length}</td>
+              <td>{percent(mine.filter((a) => a.grade === 'certo').length / mine.length)}</td>
+              <td>{mean.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}bb</td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
@@ -52,7 +78,7 @@ export function Progress({ tables, onExit }: { tables: PackTable[]; onExit: () =
     <main className="page">
       <h1>Progresso</h1>
       {s.total.hands === 0 ? (
-        <p>Você ainda não jogou nenhuma mão neste aparelho.</p>
+        <p>Você ainda não jogou nenhuma mão de all-in ou fold neste aparelho.</p>
       ) : (
         <>
           <p>
@@ -64,8 +90,9 @@ export function Progress({ tables, onExit }: { tables: PackTable[]; onExit: () =
           <Groups title="Por posição" groups={s.byPosition} />
         </>
       )}
+      <ByStreet />
       <section className="panel" aria-label="Levar o progresso para outro aparelho">
-        <p>O progresso fica só neste aparelho. Para juntar celular e computador, exporte em um e importe no outro.</p>
+        <p>O progresso fica só neste aparelho. Para juntar celular e computador, exporte em um e importe no outro. Por enquanto vão só as mãos de all-in ou fold.</p>
         <button className="secondary" onClick={save} disabled={s.total.hands === 0}>Exportar progresso</button>
         <label className="secondary file">
           Importar progresso
