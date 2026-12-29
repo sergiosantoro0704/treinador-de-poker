@@ -72,11 +72,11 @@ export function Verdict({ spot, action, runout, over, unsaved, onNext }: Props) 
       {runout && <p className="hint" role="status">{over ? `${result(spot, runout)} Isso não muda a nota.` : 'A mão está correndo. O resultado não muda a nota.'}</p>}
       {unsaved && <p className="notice">O aparelho não deixou salvar esta resposta. Libere espaço para o progresso continuar.</p>}
 
+      {range && <RangeGrid spot={spot} />}
       <div className="actions">
         <button className="secondary" aria-expanded={range} onClick={() => setRange(!range)}>{range ? 'Fechar range' : 'Ver range'}</button>
         <button className="primary" ref={next} onClick={onNext}>Próxima mão</button>
       </div>
-      {range && <RangeGrid spot={spot} />}
     </section>
   );
 }

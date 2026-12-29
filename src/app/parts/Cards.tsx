@@ -15,13 +15,11 @@ export function cardLabel(c: CardId): string {
   return `${RANK_NAME[r] ?? r} de ${SUIT[c & 3]}`;
 }
 
-export function Card({ card }: { card: CardId }) {
-  const suit = <path d={SHAPE[card & 3]} />;
+export function Card({ card, mark = '' }: { card: CardId; mark?: string }) {
   return (
-    <span className={`card ${SUIT[card & 3]}`}>
+    <span className={`card ${SUIT[card & 3]} ${mark}`}>
       <b>{RANKS[card >> 2]}</b>
-      <svg viewBox="0 0 100 100">{suit}</svg>
-      <svg className="pip" viewBox="0 0 100 100">{suit}</svg>
+      <svg viewBox="0 0 100 100"><path d={SHAPE[card & 3]} /></svg>
     </span>
   );
 }

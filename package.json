@@ -13,7 +13,6 @@
     "pack": "node src/calc/buildPack.ts"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

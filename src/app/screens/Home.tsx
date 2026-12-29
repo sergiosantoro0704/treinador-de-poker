@@ -56,7 +56,7 @@ export function Home({ tables, onPlay, onStreets, onMistakes, onProgress, onAbou
   return (
     <main className="page home">
       <div className="scene" aria-hidden="true">
-        <div className="cloth" />
+        <div className="far-rail"><div className="baize" /></div>
         <ChipStack cols={SCENE} />
         <div className="fan">
           <Card card={51} />
@@ -67,7 +67,7 @@ export function Home({ tables, onPlay, onStreets, onMistakes, onProgress, onAbou
       <p>Você vê a mesa e decide. O treinador mostra quanto cada opção rende e explica os números.</p>
 
       <button className="primary" onClick={onStreets}>Flop, turn e river<small>Decida em cada street, contra um adversário</small></button>
-      <button className="primary" onClick={() => onPlay({})}>Jogar all-in ou fold<small>Stacks curtos, com ICM</small></button>
+      <button className="primary light" onClick={() => onPlay({})}>Jogar all-in ou fold<small>Stacks curtos, com ICM</small></button>
       <button className="secondary" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Escolher situação de all-in</button>
       {choosing && (
         <section className="panel" aria-label="Escolher situação">

@@ -102,7 +102,7 @@ export function Felt({ seats, piles, button, board, slots, label, hand, phase }:
         {seats.map((s) => (
           <div
             key={s.place}
-            className={`seat ${s.place === 0 ? 'hero' : ''} ${s.look} ${s.winner ? 'winner' : ''}`}
+            className={`seat ${s.place === 0 ? 'hero' : ''} ${s.look} ${s.state === 'sua vez' ? 'turn' : ''} ${s.winner ? 'winner' : ''}`}
             style={at(around(s.place, n, 1)) as CSSProperties}
             role="group"
             aria-label={`${s.name}, ${s.stack}, ${s.state}`}

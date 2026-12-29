@@ -1,10 +1,10 @@
-// Draws the app icons (a yellow tournament chip on blue felt) and writes them as PNG.
+// Draws the app icons (a yellow tournament chip on green felt) and writes them as PNG.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
 
 type Rgb = [number, number, number];
-const FELT: Rgb = [28, 58, 102];
+const FELT: Rgb = [10, 74, 62];
 const CHIP: Rgb = [246, 196, 69];
 const PAPER: Rgb = [253, 253, 251];
 
